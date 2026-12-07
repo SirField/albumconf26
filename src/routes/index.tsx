@@ -2,13 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ConfLogo } from "../components/ConfLogo";
 import churchLogo from "../assets/missao-apostolica-imersao.png.asset.json";
+const arts = Object.values(import.meta.glob<{ url: string }>("../assets/gallery/*.asset.json", { eager: true, import: "default" }));
 import qrCode from "../assets/instagram-qrcode.png.asset.json";
 
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeeyqeftvWFhW7WZuZbLGfstyGvdqImtR4A6tk-d9VRsNQAHg/viewform?usp=publish-editor";
 const INSTA = "https://www.instagram.com/missaoapostolicaimersao?avpt=MTI2aGZteDFhN2RzMQ==";
 const WHATS = "https://wa.me/5521989104858";
-const ADDRESS = "Rua Governador Roberto Silveira, 327, Apollo 3, São Gonçalo — RJ";
-const MAPQ = encodeURIComponent("Rua Governador Roberto Silveira, 327, Apollo III, São Gonçalo, RJ");
+const ADDRESS = "R. Gov. Roberto Silveira, 327 — Quadra 16 — Marambaia, São Gonçalo — RJ, 24472-270";
+const MAPQ = encodeURIComponent("R. Gov. Roberto Silveira, 327 - Marambaia, São Gonçalo - RJ, 24472-270");
 // 12/12/2026 09:00 horário de Brasília (UTC-3)
 const START = Date.parse("2026-12-12T09:00:00-03:00");
 
@@ -66,7 +67,7 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 function Nav() {
-  const links = [["#sobre","Sobre"],["#programacao","Programação"],["#credenciamento","Credenciamento"],["#local","Local"],["#contato","Contato"]];
+  const links = [["#sobre","Sobre"],["#programacao","Programação"],["#credenciamento","Credenciamento"],["#galeria","Galeria"],["#local","Local"],["#contato","Contato"]];
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-petrol-deep/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
@@ -90,7 +91,7 @@ function Index() {
         <div className="pointer-events-none absolute inset-0" style={{ background: "var(--glow)" }} />
         <div className="grain pointer-events-none absolute inset-0" />
         <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center text-center">
-          <h1 className="animate-rise text-[22rem] max-[400px]:text-[20rem] sm:text-[34rem]">
+          <h1 className="animate-rise text-[2.6rem] sm:text-[4.5rem]">
             <ConfLogo />
           </h1>
           <div className="animate-rise mt-4 flex flex-col items-center gap-2 font-accent text-sm uppercase tracking-[0.2em] text-beige sm:flex-row sm:gap-6" style={{ animationDelay: ".2s" }}>
@@ -166,6 +167,22 @@ function Index() {
         </div>
       </section>
 
+      {/* GALERIA */}
+      <section id="galeria" className="py-20 sm:py-28">
+        <div className="mx-auto max-w-5xl px-5">
+          <Eyebrow>Galeria</Eyebrow>
+          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Artes da conferência</h2>
+          <p className="mt-3 text-muted-foreground">Arraste para o lado para ver todas.</p>
+        </div>
+        <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-[max(1.25rem,calc((100vw-64rem)/2))]">
+          {arts.map((a, i) => (
+            <a key={a.url} href={a.url} target="_blank" rel="noopener noreferrer" className="w-[72vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-xl border border-border shadow-lg">
+              <img src={a.url} alt={`Arte oficial da CONF 26, ${i + 1} de ${arts.length}`} width={800} height={1132} loading="lazy" className="aspect-[800/1132] h-auto w-full object-cover" />
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* LOCAL */}
       <section id="local" className="px-5 py-20 sm:py-28">
         <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[1fr_1.4fr] md:items-center">
@@ -190,7 +207,7 @@ function Index() {
           <a href={WHATS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md border-2 border-primary-foreground px-6 py-4 font-display text-lg uppercase tracking-wider transition hover:bg-primary-foreground/10">WhatsApp +55 21 98910-4858</a>
         </div>
         <a href={INSTA} target="_blank" rel="noopener noreferrer" className="mx-auto mt-10 block w-44 rounded-xl bg-background/0 p-0">
-          <img src={qrCode.url} alt="QR Code do Instagram @missaoapostolicaimersao" width={176} height={176} loading="lazy" className="h-44 w-44 rounded-xl bg-[oklch(1_0_0)] p-3 shadow-lg" />
+          <img src={qrCode.url} alt="QR Code do Instagram @missaoapostolicaimersao" width={176} height={176} className="h-44 w-44 rounded-xl bg-[oklch(1_0_0)] p-3 shadow-lg" />
           <span className="mt-3 block font-accent text-xs tracking-[0.2em]">@missaoapostolicaimersao</span>
         </a>
       </section>

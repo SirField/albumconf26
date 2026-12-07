@@ -6,20 +6,20 @@ function Sparkle({ className }: { className?: string }) {
   );
 }
 
-/** Logo oficial (tipográfica, fundo transparente): M script + ISSÕES, & AVIVAMENTO, CONF 26', A chamada final, duas estrelas. */
+/** Logo oficial (tipográfica, fundo transparente), como no cartaz. Tamanho controlado por font-size do pai. */
 export function ConfLogo({ className = "" }: { className?: string }) {
   return (
-    <span className={`relative inline-block text-beige ${className}`} style={{ width: "1em", height: "0.72em" }} role="img" aria-label="Missões & Avivamento CONF 26 — A Chamada Final">
-      <span className="absolute font-script" style={{ fontSize: "0.78em", left: "-0.02em", top: "-0.12em", lineHeight: 1 }}>M</span>
-      <span className="absolute flex flex-col items-start leading-[0.95]" style={{ left: "0.43em", top: "0.24em" }}>
-        <span className="font-accent" style={{ fontSize: "0.115em" }}>ISSÕES</span>
-        <span className="font-accent" style={{ fontSize: "0.072em", marginTop: "0.02em" }}>&amp; AVIVAMENTO</span>
-        <span className="font-accent" style={{ fontSize: "0.115em" }}>CONF 26'</span>
-      </span>
-      <span className="absolute font-display" style={{ fontSize: "0.088em", left: "0.36em", top: "0.555em", lineHeight: 1 }}>A chamada final</span>
-      <span className="absolute flex gap-[0.02em]" style={{ left: "0.22em", top: "0.45em" }}>
-        <Sparkle className="h-[0.07em] w-[0.07em]" />
-        <Sparkle className="h-[0.07em] w-[0.07em]" />
+    <span className={`relative inline-block pl-[2.75em] pt-[1.1em] pb-[0.3em] text-beige ${className}`} role="img" aria-label="Missões & Avivamento CONF 26 — A Chamada Final">
+      <span className="absolute font-script leading-none" style={{ fontSize: "4.4em", left: "-0.02em", top: "-0.08em" }} aria-hidden="true">M</span>
+      <span className="relative flex flex-col items-start leading-[0.92]" aria-hidden="true">
+        <span className="font-accent" style={{ fontSize: "1em" }}>ISSÕES</span>
+        <span className="font-accent" style={{ fontSize: "0.62em" }}>&amp; AVIVAMENTO</span>
+        <span className="font-accent" style={{ fontSize: "1em" }}>CONF 26'</span>
+        <span className="font-display" style={{ fontSize: "0.78em", marginLeft: "-1.1em", marginTop: "0.12em" }}>A chamada final</span>
+        <span className="absolute flex gap-[0.08em]" style={{ left: "-2.3em", top: "1.75em" }}>
+          <Sparkle className="h-[0.45em] w-[0.45em]" />
+          <Sparkle className="h-[0.45em] w-[0.45em]" />
+        </span>
       </span>
     </span>
   );
