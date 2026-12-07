@@ -8,9 +8,9 @@ import qrCode from "../assets/instagram-qrcode.png.asset.json";
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeeyqeftvWFhW7WZuZbLGfstyGvdqImtR4A6tk-d9VRsNQAHg/viewform?usp=publish-editor";
 const INSTA = "https://www.instagram.com/missaoapostolicaimersao?avpt=MTI2aGZteDFhN2RzMQ==";
 const WHATS = "https://wa.me/5521989104858";
-const ADDRESS = "R. Gov. Roberto Silveira, 327 — Quadra 16 — Marambaia, São Gonçalo — RJ, 24472-270";
-// Ponto fixo na Rua Gov. Roberto Silveira do lado de Marambaia (não o trecho homônimo de Itaúna).
-const PIN = "-22.780743,-42.945280";
+const ADDRESS = "R. Gov. Roberto Silveira, 327 — Quadra 16 — Marambaia, São Gonçalo — RJ, 24727-133";
+// CEP 24727-133 é o da rua em Marambaia (Correios); 24472-270 é o trecho homônimo de Itaúna e fazia o Google errar.
+const PIN = encodeURIComponent("Rua Governador Roberto Silveira, 327, Marambaia, São Gonçalo - RJ, 24727-133");
 // 12/12/2026 09:00 horário de Brasília (UTC-3)
 const START = Date.parse("2026-12-12T09:00:00-03:00");
 
