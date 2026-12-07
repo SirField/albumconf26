@@ -2,7 +2,40 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ConfLogo } from "../components/ConfLogo";
 import churchLogo from "../assets/missao-apostolica-imersao.png.asset.json";
-const arts = Object.values(import.meta.glob<{ url: string }>("../assets/gallery/*.asset.json", { eager: true, import: "default" }));
+const artMap = import.meta.glob<{ url: string }>("../assets/gallery/*.asset.json", { eager: true, import: "default" });
+const arts = Object.keys(artMap).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((k) => artMap[k]!);
+const art = (n: number) => artMap[`../assets/gallery/arte-conf26-${n}.webp.asset.json`]!.url;
+const PRESENCAS = [["Ap. Washington Arruda", 3], ["Pr. Wagner", 6], ["Pr. Zeca", 5], ["Diva Alves", 2], ["Ministério de Louvor MAI", 4]] as const;
+const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Missões & Avivamento CONF 26 — A Chamada Final")}&dates=20261212T120000Z/20261214T000000Z&ctz=America/Sao_Paulo&details=${encodeURIComponent("12 e 13 de dezembro de 2026, das 09h às 21h. Entrada gratuita.")}&location=${encodeURIComponent("Missão Apostólica Imersão em Apolo III")}`;
+const INVITE = "Vamos juntos na Missões & Avivamento CONF 26 — A Chamada Final? 12 e 13 de dezembro de 2026, das 09h às 21h, na sede da Missão Apostólica. Entrada gratuita!";
+const FAQ = [
+  ["A entrada é gratuita?", "Sim. Todos podem participar, mas participar é diferente de estar credenciado."],
+  ["O que o credenciamento garante?", "Alimentação completa no local, participação nos sorteios, retirada do kit oficial e envio de perguntas com participação ativa nos painéis."],
+  ["Haverá alimentação no local?", "Sim, a alimentação completa é garantida para quem fizer o credenciamento."],
+  ["Sou aluno da EMAMU. Preciso ir?", "Sim. A presença na conferência é obrigatória para a confirmação da matrícula na EMAMU (Escola Ministerial)."],
+] as const;
+
+function downloadIcs() {
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CONF26//PT","BEGIN:VEVENT","UID:conf26-missao-apostolica","DTSTAMP:20261201T000000Z","DTSTART:20261212T120000Z","DTEND:20261214T000000Z","SUMMARY:Missões & Avivamento CONF 26 — A Chamada Final","LOCATION:Missão Apostólica Imersão em Apolo III","DESCRIPTION:12 e 13 de dezembro\\, das 09h às 21h. Entrada gratuita.","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:CONF 26 amanhã","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = "conf26.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function StickyCta() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return (
+    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-petrol-deep/90 p-3 backdrop-blur-md transition-transform duration-300 md:hidden ${show ? "translate-y-0" : "translate-y-full"}`} aria-hidden={!show}>
+      <a href={FORM} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1} className="flex w-full items-center justify-center rounded-md bg-primary py-3 font-display text-lg uppercase tracking-wider text-primary-foreground">Garantir minha inscrição</a>
+    </div>
+  );
+}
 import qrCode from "../assets/instagram-qrcode.png.asset.json";
 
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeeyqeftvWFhW7WZuZbLGfstyGvdqImtR4A6tk-d9VRsNQAHg/viewform?usp=publish-editor";
@@ -68,7 +101,7 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 function Nav() {
-  const links = [["#sobre","Sobre"],["#programacao","Programação"],["#credenciamento","Credenciamento"],["#galeria","Galeria"],["#local","Local"],["#contato","Contato"]];
+  const links = [["#sobre","Sobre"],["#programacao","Programação"],["#credenciamento","Credenciamento"],["#presencas","Presenças"],["#galeria","Galeria"],["#local","Local"],["#contato","Contato"]];
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-petrol-deep/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
@@ -86,6 +119,7 @@ function Index() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <Nav />
+      <StickyCta />
 
       {/* HERO */}
       <section id="topo" className="relative flex min-h-svh items-center justify-center bg-background px-5 pb-16 pt-24">
@@ -143,6 +177,10 @@ function Index() {
               </li>
             ))}
           </ul>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href={GCAL} target="_blank" rel="noopener noreferrer" className={btnGhost}>Salvar no Google Agenda</a>
+            <button type="button" onClick={downloadIcs} className={btnGhost}>Salvar na agenda do iPhone</button>
+          </div>
         </div>
       </section>
 
@@ -168,6 +206,22 @@ function Index() {
         </div>
       </section>
 
+      {/* PRESENÇAS */}
+      <section id="presencas" className="px-5 pt-20 sm:pt-28">
+        <div className="mx-auto max-w-5xl">
+          <Eyebrow>Presenças confirmadas</Eyebrow>
+          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Quem estará conosco</h2>
+          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {PRESENCAS.map(([n, i]) => (
+              <li key={n} className="overflow-hidden rounded-lg border border-border bg-card">
+                <img src={art(i)} alt={`Arte de presença confirmada: ${n}`} width={800} height={1132} loading="lazy" className="aspect-[800/1132] h-auto w-full object-cover" />
+                <p className="p-3 text-center font-display text-lg uppercase leading-tight text-beige">{n}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* GALERIA */}
       <section id="galeria" className="py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-5">
@@ -181,6 +235,22 @@ function Index() {
               <img src={a.url} alt={`Arte oficial da CONF 26, ${i + 1} de ${arts.length}`} width={800} height={1132} loading="lazy" className="aspect-[800/1132] h-auto w-full object-cover" />
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="duvidas" className="px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-3xl">
+          <Eyebrow>Perguntas frequentes</Eyebrow>
+          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Dúvidas</h2>
+          <div className="mt-8 space-y-3">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="group rounded-lg border border-border bg-card px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{q}<span className="shrink-0 text-gold transition group-open:rotate-45">+</span></summary>
+                <p className="mt-3 text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -207,13 +277,14 @@ function Index() {
           <a href={INSTA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md bg-primary-foreground px-6 py-4 font-display text-lg uppercase tracking-wider text-primary transition hover:opacity-90">Instagram oficial</a>
           <a href={WHATS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md border-2 border-primary-foreground px-6 py-4 font-display text-lg uppercase tracking-wider transition hover:bg-primary-foreground/10">WhatsApp +55 21 98910-4858</a>
         </div>
+        <a href={`https://wa.me/?text=${encodeURIComponent(INVITE)}`} target="_blank" rel="noopener noreferrer" className="mx-auto mt-3 inline-flex items-center justify-center rounded-md px-6 py-3 font-display text-lg uppercase tracking-wider underline underline-offset-4">Convidar amigos no WhatsApp</a>
         <a href={INSTA} target="_blank" rel="noopener noreferrer" className="mx-auto mt-10 block w-44 rounded-xl bg-background/0 p-0">
           <img src={qrCode.url} alt="QR Code do Instagram @missaoapostolicaimersao" width={176} height={176} className="h-44 w-44 rounded-xl bg-[oklch(1_0_0)] p-3 shadow-lg" />
           <span className="mt-3 block font-accent text-xs tracking-[0.2em]">@missaoapostolicaimersao</span>
         </a>
       </section>
 
-      <footer className="bg-petrol-deep px-5 py-10 text-sm text-muted-foreground">
+      <footer className="bg-petrol-deep px-5 pb-24 pt-10 md:pb-10 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
           <div>
             <img src={churchLogo.url} alt="Missão Apostólica Imersão — Ministério Brasas do Reino" width={180} height={120} loading="lazy" className="mx-auto mb-3 h-16 w-auto rounded-md bg-[oklch(1_0_0)] px-3 py-1 md:mx-0" />
