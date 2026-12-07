@@ -8,9 +8,9 @@ import qrCode from "../assets/instagram-qrcode.png.asset.json";
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeeyqeftvWFhW7WZuZbLGfstyGvdqImtR4A6tk-d9VRsNQAHg/viewform?usp=publish-editor";
 const INSTA = "https://www.instagram.com/missaoapostolicaimersao?avpt=MTI2aGZteDFhN2RzMQ==";
 const WHATS = "https://wa.me/5521989104858";
-const ADDRESS = "R. Gov. Roberto Silveira, 327 — Quadra 16 — Marambaia, São Gonçalo — RJ, 24727-133";
-// CEP 24727-133 é o da rua em Marambaia (Correios); 24472-270 é o trecho homônimo de Itaúna e fazia o Google errar.
-const PIN = encodeURIComponent("Rua Governador Roberto Silveira, 327, Marambaia, São Gonçalo - RJ, 24727-133");
+// Local definido pelo nome do lugar no Google Maps (o endereço/CEP escrito levava a lugares errados).
+const PLACE = "Missão Apostólica Imersão em Apolo III";
+const PIN = encodeURIComponent("Missão Apostolica Imersão em Apolo III, São Gonçalo - RJ");
 // 12/12/2026 09:00 horário de Brasília (UTC-3)
 const START = Date.parse("2026-12-12T09:00:00-03:00");
 
@@ -190,7 +190,7 @@ function Index() {
           <div>
             <Eyebrow>Localização</Eyebrow>
             <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige">Sede da Missão Apostólica</h2>
-            <p className="mt-4 text-lg">{ADDRESS}</p>
+            <p className="mt-4 text-lg">{PLACE}</p>
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${PIN}`} target="_blank" rel="noopener noreferrer" className={`${btnGhost} mt-6`}>Traçar rota</a>
           </div>
           <div className="h-80 overflow-hidden rounded-lg border border-border sm:h-96">
