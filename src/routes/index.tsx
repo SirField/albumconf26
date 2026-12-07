@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ConfLogo } from "../components/ConfLogo";
 import churchLogo from "../assets/missao-apostolica-imersao.png.asset.json";
 const artMap = import.meta.glob<{ url: string }>("../assets/gallery/*.asset.json", { eager: true, import: "default" });
-const arts = Object.keys(artMap).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((k) => artMap[k]!);
+const arts = [1, 8].map((n) => artMap[`../assets/gallery/arte-conf26-${n}.webp.asset.json`]!);
 const art = (n: number) => artMap[`../assets/gallery/arte-conf26-${n}.webp.asset.json`]!.url;
 const PRESENCAS = [["Ap. Washington Arruda", 3], ["Pr. Wagner", 6], ["Pr. Zeca", 5], ["Diva Alves", 2], ["Ministério de Louvor MAI", 4]] as const;
 const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Missões & Avivamento CONF 26 — A Chamada Final")}&dates=20261212T120000Z/20261214T000000Z&ctz=America/Sao_Paulo&details=${encodeURIComponent("12 e 13 de dezembro de 2026, das 09h às 21h. Entrada gratuita.")}&location=${encodeURIComponent("Missão Apostólica Imersão em Apolo III")}`;
@@ -227,7 +227,7 @@ function Index() {
         <div className="mx-auto max-w-5xl px-5">
           <Eyebrow>Galeria</Eyebrow>
           <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Artes da conferência</h2>
-          <p className="mt-3 text-muted-foreground">Arraste para o lado para ver todas.</p>
+          <p className="mt-3 text-muted-foreground">Informações gerais e Santa Ceia.</p>
         </div>
         <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-[max(1.25rem,calc((100vw-64rem)/2))]">
           {arts.map((a, i) => (
