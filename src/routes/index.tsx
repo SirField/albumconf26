@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ConfLogo } from "../components/ConfLogo";
+import churchLogo from "../assets/missao-apostolica-imersao.png.asset.json";
+import qrCode from "../assets/instagram-qrcode.png.asset.json";
 
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeeyqeftvWFhW7WZuZbLGfstyGvdqImtR4A6tk-d9VRsNQAHg/viewform?usp=publish-editor";
 const INSTA = "https://www.instagram.com/missaoapostolicaimersao?avpt=MTI2aGZteDFhN2RzMQ==";
@@ -84,14 +86,14 @@ function Index() {
       <Nav />
 
       {/* HERO */}
-      <section id="topo" className="relative flex min-h-svh items-center justify-center bg-petrol-deep px-5 pb-16 pt-28">
+      <section id="topo" className="relative flex min-h-svh items-center justify-center bg-background px-5 pb-16 pt-24">
         <div className="pointer-events-none absolute inset-0" style={{ background: "var(--glow)" }} />
         <div className="grain pointer-events-none absolute inset-0" />
         <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center text-center">
-          <h1 className="animate-rise text-[5.5rem] sm:text-[9rem] md:text-[11rem]">
+          <h1 className="animate-rise text-[22rem] max-[400px]:text-[20rem] sm:text-[34rem]">
             <ConfLogo />
           </h1>
-          <div className="animate-rise mt-10 flex flex-col items-center gap-2 font-accent text-sm uppercase tracking-[0.2em] text-beige sm:flex-row sm:gap-6" style={{ animationDelay: ".2s" }}>
+          <div className="animate-rise mt-4 flex flex-col items-center gap-2 font-accent text-sm uppercase tracking-[0.2em] text-beige sm:flex-row sm:gap-6" style={{ animationDelay: ".2s" }}>
             <span>12 e 13 de dezembro de 2026</span><span className="hidden text-gold sm:inline">✦</span>
             <span>09h às 21h</span><span className="hidden text-gold sm:inline">✦</span>
             <span>Sede da Missão Apostólica</span>
@@ -187,12 +189,16 @@ function Index() {
           <a href={INSTA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md bg-primary-foreground px-6 py-4 font-display text-lg uppercase tracking-wider text-primary transition hover:opacity-90">Instagram oficial</a>
           <a href={WHATS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md border-2 border-primary-foreground px-6 py-4 font-display text-lg uppercase tracking-wider transition hover:bg-primary-foreground/10">WhatsApp +55 21 98910-4858</a>
         </div>
+        <a href={INSTA} target="_blank" rel="noopener noreferrer" className="mx-auto mt-10 block w-44 rounded-xl bg-background/0 p-0">
+          <img src={qrCode.url} alt="QR Code do Instagram @missaoapostolicaimersao" width={176} height={176} loading="lazy" className="h-44 w-44 rounded-xl bg-[oklch(1_0_0)] p-3 shadow-lg" />
+          <span className="mt-3 block font-accent text-xs tracking-[0.2em]">@missaoapostolicaimersao</span>
+        </a>
       </section>
 
       <footer className="bg-petrol-deep px-5 py-10 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
           <div>
-            <p className="font-display text-lg uppercase tracking-wide text-beige">Igreja Missão Apostólica</p>
+            <img src={churchLogo.url} alt="Missão Apostólica Imersão — Ministério Brasas do Reino" width={180} height={120} loading="lazy" className="mx-auto mb-3 h-16 w-auto rounded-md bg-[oklch(1_0_0)] px-3 py-1 md:mx-0" />
             <p>Missões &amp; Avivamento CONF 26 — A Chamada Final · 12 e 13 de dezembro de 2026</p>
           </div>
           <div className="flex gap-5">

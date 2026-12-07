@@ -76,36 +76,36 @@
   --color-petrol-deep: var(--petrol-deep);
   --font-display: "Anton", "Impact", sans-serif;
   --font-sans: "Open Sans", system-ui, sans-serif;
-  --font-script: "Sloop Script Pro", "Great Vibes", cursive;
-  --font-accent: "XUONG", "Oswald", sans-serif;
+  --font-script: "Sloop Script Pro", "Pinyon Script", cursive;
+  --font-accent: "XUONG", "Black Ops One", sans-serif;
 }
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.29 0.055 215);
+  --background: oklch(0.38 0.07 230);
   --foreground: oklch(0.97 0.012 85);
-  --petrol-deep: oklch(0.2 0.04 220);
-  --beige: oklch(0.9 0.04 80);
-  --gold: oklch(0.8 0.12 78);
+  --petrol-deep: oklch(0.3 0.06 232);
+  --beige: oklch(0.8 0.03 75);
+  --gold: oklch(0.86 0.03 75);
   --ember: oklch(0.62 0.17 40);
-  --card: oklch(0.33 0.055 215);
+  --card: oklch(0.42 0.07 230);
   --card-foreground: oklch(0.97 0.012 85);
   --popover: oklch(0.33 0.055 215);
   --popover-foreground: oklch(0.97 0.012 85);
-  --primary: oklch(0.9 0.04 80);
+  --primary: oklch(0.86 0.03 75);
   --primary-foreground: oklch(0.22 0.045 218);
   --secondary: oklch(0.36 0.055 215);
   --secondary-foreground: oklch(0.97 0.012 85);
   --muted: oklch(0.34 0.05 215);
   --muted-foreground: oklch(0.82 0.03 85);
-  --accent: oklch(0.8 0.12 78);
+  --accent: oklch(0.65 0.18 255);
   --accent-foreground: oklch(0.22 0.045 218);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.9 0.04 80 / 18%);
   --input: oklch(0.9 0.04 80 / 25%);
   --ring: oklch(0.8 0.12 78);
-  --glow: radial-gradient(ellipse at 50% 0%, oklch(0.8 0.12 78 / 22%), transparent 60%);
+  --glow: radial-gradient(ellipse at 50% 0%, oklch(0.86 0.03 75 / 14%), transparent 60%);
 }
 
 .dark {
