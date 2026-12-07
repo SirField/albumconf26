@@ -9,8 +9,8 @@ function Sparkle({ className }: { className?: string }) {
 /** Logo oficial (tipográfica, fundo transparente), como no cartaz. Tamanho controlado por font-size do pai. */
 export function ConfLogo({ className = "" }: { className?: string }) {
   return (
-    <span className={`relative inline-block pl-[2.75em] pt-[1.1em] pb-[0.3em] text-beige ${className}`} role="img" aria-label="Missões & Avivamento CONF 26 — A Chamada Final">
-      <span className="absolute font-script leading-none" style={{ fontSize: "4.4em", left: "-0.02em", top: "-0.08em" }} aria-hidden="true">M</span>
+    <span className={`relative inline-block pl-[3.4em] pt-[1.1em] pb-[0.3em] text-beige ${className}`} role="img" aria-label="Missões & Avivamento CONF 26 — A Chamada Final">
+      <span className="absolute font-script leading-none" style={{ fontSize: "3.5em", left: "-0.07em", top: "0.05em" }} aria-hidden="true">M</span>
       <span className="relative flex flex-col items-start leading-[0.92]" aria-hidden="true">
         <span className="font-accent" style={{ fontSize: "1em" }}>ISSÕES</span>
         <span className="font-accent" style={{ fontSize: "0.62em" }}>&amp; AVIVAMENTO</span>

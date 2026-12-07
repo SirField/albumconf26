@@ -9,7 +9,7 @@ const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeeyqeftvWFhW7WZuZbLGfsty
 const INSTA = "https://www.instagram.com/missaoapostolicaimersao?avpt=MTI2aGZteDFhN2RzMQ==";
 const WHATS = "https://wa.me/5521989104858";
 const ADDRESS = "R. Gov. Roberto Silveira, 327 — Quadra 16 — Marambaia, São Gonçalo — RJ, 24472-270";
-const MAPQ = encodeURIComponent("R. Gov. Roberto Silveira, 327 - Marambaia, São Gonçalo - RJ, 24472-270");
+const MAPQ = encodeURIComponent("R. Gov. Roberto Silveira, 327, Quadra 16, Marambaia, São Gonçalo - RJ, 24472-270");
 // 12/12/2026 09:00 horário de Brasília (UTC-3)
 const START = Date.parse("2026-12-12T09:00:00-03:00");
 
