@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Site is a single page in src/routes/index.tsx; the logo is a typographic component in src/components/ConfLogo.tsx so it stays transparent and swaps fonts via tokens.
+- Brand fonts are CSS tokens (--font-script, --font-accent) in src/styles.css with free fallbacks; add official files via @font-face, not by renaming classes.
