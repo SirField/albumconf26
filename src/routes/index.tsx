@@ -56,7 +56,11 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "12 e 13 de dezembro de 2026 na sede da Missão Apostólica. Entrada gratuita." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/__l5e/assets-v1/6f377840-5fce-4361-8aed-cf822a26de1c/og-conf26.jpg" },
+      { name: "twitter:image", content: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/__l5e/assets-v1/6f377840-5fce-4361-8aed-cf822a26de1c/og-conf26.jpg" },
+      { property: "og:url", content: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/" }],
   }),
   component: Index,
 });
