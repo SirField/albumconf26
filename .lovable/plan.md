@@ -12,3 +12,17 @@ Nada mais muda.
 ## Detalhes técnicos
 - Em src/routes/index.tsx: remover o link FORM do Nav, do hero e da seção Credenciamento, o componente StickyCta e a constante FORM.
 - O rodapé pode perder o espaço extra embaixo no celular (pb-24), que só existia por causa da barra fixa.
+
+# Convite para amanhã: Santa Ceia
+
+## O que muda
+Logo abaixo da contagem regressiva, na abertura, entra um destaque curto chamando para o 2º dia:
+- Título: **"Amanhã tem Santa Ceia"**
+- Texto: "Tudo o que vivemos hoje — ensino, mesas-redondas e perguntas aos preletores — e mais a Santa Ceia. Domingo, 13/12, a partir das 09h. Não fique de fora!"
+- Ao lado (ou acima, no celular), a arte oficial da Santa Ceia que já está no site.
+- Botão "Convidar amigos no WhatsApp", com a mensagem pronta falando da Santa Ceia de amanhã.
+
+Esse destaque só aparece até o fim do domingo (13/12, 21h); depois, some sozinho.
+
+## Detalhes técnicos
+- Novo bloco no hero de src/routes/index.tsx, mostrado quando countdownState não é "over"; usa art(8) e wa.me/?text= com a mensagem da Santa Ceia.
