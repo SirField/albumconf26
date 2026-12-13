@@ -44,8 +44,7 @@ const WHATS = "https://wa.me/5521989104858";
 // Local definido pelo nome do lugar no Google Maps (o endereço/CEP escrito levava a lugares errados).
 const PLACE = "Missão Apostólica Imersão em Apolo III";
 const PIN = encodeURIComponent("Missão Apostolica Imersão em Apolo III, São Gonçalo - RJ");
-// 12/12/2026 09:00 horário de Brasília (UTC-3)
-const START = Date.parse("2026-12-12T09:00:00-03:00");
+import { countdownState } from "../lib/countdown";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -76,8 +75,10 @@ function useCountdown() {
     return () => clearInterval(t);
   }, []);
   if (now === null) return null;
-  const d = Math.max(0, START - now);
-  return { done: d === 0, parts: [
+  const st = countdownState(now);
+  if (st.kind !== "wait") return { kind: st.kind } as const;
+  const d = st.ms;
+  return { kind: "wait" as const, label: st.label, parts: [
     [Math.floor(d / 864e5), "dias"],
     [Math.floor(d / 36e5) % 24, "horas"],
     [Math.floor(d / 6e4) % 60, "min"],
@@ -87,8 +88,11 @@ function useCountdown() {
 
 function Countdown() {
   const c = useCountdown();
-  if (c?.done) return <p className="font-display text-2xl uppercase text-gold">A conferência começou!</p>;
+  if (c?.kind === "live") return <p className="font-display text-2xl uppercase text-gold">A conferência está acontecendo agora!</p>;
+  if (c?.kind === "over") return <p className="font-display text-2xl uppercase text-gold">A conferência terminou. Obrigado pela presença!</p>;
   return (
+    <div>
+    {c?.label && <p className="mb-3 font-accent text-xs uppercase tracking-[0.3em] text-gold">{c.label}</p>}
     <div className="grid grid-cols-4 gap-2 sm:gap-4" aria-live="off" aria-label="Contagem regressiva para a conferência">
       {(c?.parts ?? [[0,"dias"],[0,"horas"],[0,"min"],[0,"seg"]]).map(([v, l]) => (
         <div key={l} className="rounded-md border border-border bg-petrol-deep/60 px-2 py-3 text-center backdrop-blur-sm">
@@ -96,6 +100,7 @@ function Countdown() {
           <div className="mt-1 font-accent text-[11px] uppercase tracking-[0.25em] text-muted-foreground">{l}</div>
         </div>
       ))}
+    </div>
     </div>
   );
 }
