@@ -4,13 +4,11 @@ import { ConfLogo } from "../components/ConfLogo";
 import churchLogo from "../assets/missao-apostolica-imersao.png.asset.json";
 const artMap = import.meta.glob<{ url: string }>("../assets/gallery/*.asset.json", { eager: true, import: "default" });
 const arts = [1, 8].map((n) => artMap[`../assets/gallery/arte-conf26-${n}.webp.asset.json`]!);
-const art = (n: number) => artMap[`../assets/gallery/arte-conf26-${n}.webp.asset.json`]!.url;
-const PRESENCAS = [["Ap. Washington Arruda", 3], ["Pr. Wagner", 6], ["Pr. Zeca", 5], ["Diva Alves", 2], ["Ministério de Louvor MAI", 4]] as const;
 const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Missões & Avivamento CONF 26 — A Chamada Final")}&dates=20261212T120000Z/20261214T000000Z&ctz=America/Sao_Paulo&details=${encodeURIComponent("12 e 13 de dezembro de 2026, das 09h às 21h. Entrada gratuita.")}&location=${encodeURIComponent("Missão Apostólica Imersão em Apolo III")}`;
 const INVITE = "Vamos juntos na Missões & Avivamento CONF 26 — A Chamada Final? 12 e 13 de dezembro de 2026, das 09h às 21h, na sede da Missão Apostólica. Entrada gratuita!";
 const FAQ = [
   ["A entrada é gratuita?", "Sim. Todos podem participar, mas participar é diferente de estar credenciado."],
-  ["O que o credenciamento garante?", "Alimentação completa no local, participação nos sorteios, retirada do kit oficial e envio de perguntas com participação ativa nos painéis."],
+  ["O que o credenciamento garante?", "Alimentação completa no local, participação nos sorteios, retirada do kit oficial e envio de perguntas com participação ativa nos momentos de perguntas e respostas."],
   ["Haverá alimentação no local?", "Sim, a alimentação completa é garantida para quem fizer o credenciamento."],
   ["Sou aluno da EMAMU. Preciso ir?", "Sim. A presença na conferência é obrigatória para a confirmação da matrícula na EMAMU (Escola Ministerial)."],
 ] as const;
@@ -23,22 +21,9 @@ function downloadIcs() {
   document.body.appendChild(a); a.click(); a.remove();
 }
 
-function StickyCta() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const on = () => setShow(window.scrollY > window.innerHeight * 0.8);
-    on(); window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  return (
-    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-petrol-deep/90 p-3 backdrop-blur-md transition-transform duration-300 md:hidden ${show ? "translate-y-0" : "translate-y-full"}`} aria-hidden={!show}>
-      <a href={FORM} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1} className="flex w-full items-center justify-center rounded-md bg-primary py-3 font-display text-lg uppercase tracking-wider text-primary-foreground">Garantir minha inscrição</a>
-    </div>
-  );
-}
 import qrCode from "../assets/instagram-qrcode.png.asset.json";
 
-const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeeyqeftvWFhW7WZuZbLGfstyGvdqImtR4A6tk-d9VRsNQAHg/viewform?usp=publish-editor";
+const PHOTO_ALBUM = "https://drive.google.com/drive/folders/140CW1mjpu92eSZaAY1gy6eXXMrKWvFPQ";
 const INSTA = "https://www.instagram.com/missaoapostolicaimersao?avpt=MTI2aGZteDFhN2RzMQ==";
 const WHATS = "https://wa.me/5521989104858";
 // Local definido pelo nome do lugar no Google Maps (o endereço/CEP escrito levava a lugares errados).
@@ -50,9 +35,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Missões & Avivamento CONF 26 — A Chamada Final" },
-      { name: "description", content: "12 e 13 de dezembro de 2026, das 09h às 21h, na sede da Missão Apostólica em São Gonçalo — RJ. Entrada gratuita, faça seu credenciamento." },
+      { name: "description", content: "Confira o álbum de fotos da Missões & Avivamento CONF 26 — A Chamada Final, realizada em 12 e 13 de dezembro de 2026 na Missão Apostólica." },
       { property: "og:title", content: "Missões & Avivamento CONF 26 — A Chamada Final" },
-      { property: "og:description", content: "12 e 13 de dezembro de 2026 na sede da Missão Apostólica. Entrada gratuita." },
+      { property: "og:description", content: "Reveja os momentos da conferência de 12 e 13 de dezembro de 2026. Acesse o álbum de fotos da CONF 26." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/__l5e/assets-v1/6f377840-5fce-4361-8aed-cf822a26de1c/og-conf26.jpg" },
@@ -110,15 +95,15 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 function Nav() {
-  const links = [["#sobre","Sobre"],["#programacao","Programação"],["#credenciamento","Credenciamento"],["#presencas","Presenças"],["#galeria","Galeria"],["#local","Local"],["#contato","Contato"]];
+  const links = [["#sobre","Sobre"],["#programacao","Programação"],["#credenciamento","Credenciamento"],["#galeria","Galeria"],["#local","Local"],["#contato","Contato"]];
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-petrol-deep/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <a href="#topo" className="font-script text-3xl text-beige">Missões</a>
-        <nav className="hidden gap-6 md:flex">
+        <nav className="hidden gap-6 lg:flex">
           {links.map(([h, l]) => <a key={h} href={h} className="font-accent text-xs uppercase tracking-[0.25em] text-muted-foreground transition hover:text-beige">{l}</a>)}
         </nav>
-        <a href={FORM} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-md bg-primary px-4 py-2 font-display text-sm uppercase tracking-wider text-primary-foreground hover:bg-gold">Inscrição</a>
+        <a href="#fotos" className="shrink-0 rounded-md bg-primary px-4 py-2 font-display text-sm uppercase tracking-wider text-primary-foreground hover:bg-gold">Fotos</a>
       </div>
     </header>
   );
@@ -128,7 +113,6 @@ function Index() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <Nav />
-      <StickyCta />
 
       {/* HERO */}
       <section id="topo" className="relative flex min-h-svh items-center justify-center bg-background px-5 pb-16 pt-24">
@@ -145,9 +129,21 @@ function Index() {
           </div>
           <div className="animate-rise mt-8 w-full max-w-md" style={{ animationDelay: ".35s" }}><Countdown /></div>
           <div className="animate-rise mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center" style={{ animationDelay: ".5s" }}>
-            <a href={FORM} target="_blank" rel="noopener noreferrer" className={btnPrimary}>Garantir minha inscrição</a>
+            <a href="#fotos" className={btnPrimary}>Ver fotos da conferência</a>
             <a href="#programacao" className={btnGhost}>Conhecer a programação</a>
           </div>
+        </div>
+      </section>
+
+      {/* FOTOS */}
+      <section id="fotos" className="relative scroll-mt-20 border-y border-gold/30 bg-petrol-deep px-5 py-20 sm:py-28">
+        <div className="pointer-events-none absolute inset-0" style={{ background: "var(--glow)" }} />
+        <div className="relative mx-auto max-w-3xl text-center">
+          <Eyebrow>Álbum de fotos</Eyebrow>
+          <h2 className="mt-4 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Registros da <span className="text-gold">CONF 26</span></h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">Reveja os momentos da Missões &amp; Avivamento CONF 26 — A Chamada Final. Acesse as fotos da conferência realizada nos dias 12 e 13 de dezembro de 2026.</p>
+          <a href={PHOTO_ALBUM} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-8 w-full sm:w-auto`}>Acessar álbum de fotos <span aria-hidden="true" className="ml-3">↗</span></a>
+          <p className="mt-4 text-sm text-muted-foreground">O álbum abre no Google Drive, em uma nova aba.</p>
         </div>
       </section>
 
@@ -179,7 +175,7 @@ function Index() {
             ))}
           </div>
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-            {[["Períodos de ensino","Momentos dedicados à Palavra e à formação ministerial."],["Mesas-redondas","Painéis estruturados sobre missões e avivamento."],["Perguntas aos preletores","Participação direta do público durante os painéis."]].map(([t,d]) => (
+            {[["Períodos de ensino","Momentos dedicados à Palavra e à formação ministerial."],["Perguntas e respostas","Participação direta do público com perguntas aos preletores."]].map(([t,d]) => (
               <li key={t} className="border-l-2 border-gold pl-5">
                 <h3 className="font-display text-2xl uppercase text-beige">{t}</h3>
                 <p className="mt-1 text-muted-foreground">{d}</p>
@@ -201,7 +197,7 @@ function Index() {
           <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Entrada gratuita</h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Todos podem participar, mas participar é diferente de estar credenciado. O credenciamento garante:</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {["Alimentação completa no local","Participação nos sorteios","Retirada do kit oficial","Envio de perguntas e participação ativa nos painéis"].map((i) => (
+            {["Alimentação completa no local","Participação nos sorteios","Retirada do kit oficial","Envio de perguntas e participação ativa nos momentos de perguntas e respostas"].map((i) => (
               <li key={i} className="flex items-start gap-3 rounded-lg border border-border bg-card/70 p-5">
                 <span className="mt-0.5 shrink-0 text-gold">✦</span><span className="font-semibold">{i}</span>
               </li>
@@ -211,23 +207,6 @@ function Index() {
             <p className="font-display text-xl uppercase tracking-wide text-gold">Alunos EMAMU</p>
             <p className="mt-1">A presença na conferência é obrigatória para a confirmação da matrícula na EMAMU (Escola Ministerial).</p>
           </div>
-          <a href={FORM} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-10 w-full sm:w-auto`}>Garantir minha inscrição</a>
-        </div>
-      </section>
-
-      {/* PRESENÇAS */}
-      <section id="presencas" className="px-5 pt-20 sm:pt-28">
-        <div className="mx-auto max-w-5xl">
-          <Eyebrow>Presenças confirmadas</Eyebrow>
-          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Quem estará conosco</h2>
-          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {PRESENCAS.map(([n, i]) => (
-              <li key={n} className="overflow-hidden rounded-lg border border-border bg-card">
-                <img src={art(i)} alt={`Arte de presença confirmada: ${n}`} width={800} height={1132} loading="lazy" className="aspect-[800/1132] h-auto w-full object-cover" />
-                <p className="p-3 text-center font-display text-lg uppercase leading-tight text-beige">{n}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -293,7 +272,7 @@ function Index() {
         </a>
       </section>
 
-      <footer className="bg-petrol-deep px-5 pb-24 pt-10 md:pb-10 text-sm text-muted-foreground">
+      <footer className="bg-petrol-deep px-5 py-10 text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
           <div>
             <img src={churchLogo.url} alt="Missão Apostólica Imersão — Ministério Brasas do Reino" width={180} height={120} loading="lazy" className="mx-auto mb-3 h-16 w-auto rounded-md bg-[oklch(1_0_0)] px-3 py-1 md:mx-0" />

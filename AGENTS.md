@@ -31,3 +31,4 @@ use the editor.
 
 - Site is a single page in src/routes/index.tsx; the logo is a typographic component in src/components/ConfLogo.tsx so it stays transparent and swaps fonts via tokens.
 - Brand fonts are CSS tokens (--font-script, --font-accent) in src/styles.css with free fallbacks; add official files via @font-face, not by renaming classes.
+- Keep the photo album as an external link in the one-page route, not an embedded Drive gallery, to avoid authentication and loading dependencies.

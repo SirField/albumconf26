@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Retirar inscrições e presenças confirmadas
+- [x] Destacar álbum de fotos e conferir no celular e computador
 - [x] Endereço correto no mapa
 - [x] Galeria de artes
 - [x] Arte de domingo na galeria
