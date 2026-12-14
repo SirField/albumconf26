@@ -4,22 +4,14 @@ import { ConfLogo } from "../components/ConfLogo";
 import churchLogo from "../assets/missao-apostolica-imersao.png.asset.json";
 const artMap = import.meta.glob<{ url: string }>("../assets/gallery/*.asset.json", { eager: true, import: "default" });
 const arts = [1, 8].map((n) => artMap[`../assets/gallery/arte-conf26-${n}.webp.asset.json`]!);
-const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Missões & Avivamento CONF 26 — A Chamada Final")}&dates=20261212T120000Z/20261214T000000Z&ctz=America/Sao_Paulo&details=${encodeURIComponent("12 e 13 de dezembro de 2026, das 09h às 21h. Entrada gratuita.")}&location=${encodeURIComponent("Missão Apostólica Imersão em Apolo III")}`;
-const INVITE = "Vamos juntos na Missões & Avivamento CONF 26 — A Chamada Final? 12 e 13 de dezembro de 2026, das 09h às 21h, na sede da Missão Apostólica. Entrada gratuita!";
-const FAQ = [
-  ["A entrada é gratuita?", "Sim. Todos podem participar, mas participar é diferente de estar credenciado."],
-  ["O que o credenciamento garante?", "Alimentação completa no local, participação nos sorteios, retirada do kit oficial e envio de perguntas com participação ativa nos momentos de perguntas e respostas."],
-  ["Haverá alimentação no local?", "Sim, a alimentação completa é garantida para quem fizer o credenciamento."],
-  ["Sou aluno da EMAMU. Preciso ir?", "Sim. A presença na conferência é obrigatória para a confirmação da matrícula na EMAMU (Escola Ministerial)."],
+const INVITE = "Venha cultuar conosco na Missão Apostólica Imersão! Terça 19h30 (Culto da Família), quinta 19h30 (Culto de Libertação), domingo 09h (EBD) e 18h30 (Celebração).";
+const CULTOS = [
+  ["Terça-feira", "Culto da Família", "19h30 às 21h"],
+  ["Quinta-feira", "Culto de Libertação", "19h30 às 21h"],
+  ["Domingo de manhã", "EBD — Escola Bíblica Dominical", "09h às 11h"],
+  ["Domingo à noite", "Culto de Celebração", "18h30 às 21h"],
 ] as const;
 
-function downloadIcs() {
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CONF26//PT","BEGIN:VEVENT","UID:conf26-missao-apostolica","DTSTAMP:20261201T000000Z","DTSTART:20261212T120000Z","DTEND:20261214T000000Z","SUMMARY:Missões & Avivamento CONF 26 — A Chamada Final","LOCATION:Missão Apostólica Imersão em Apolo III","DESCRIPTION:12 e 13 de dezembro\\, das 09h às 21h. Entrada gratuita.","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:CONF 26 amanhã","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  a.download = "conf26.ics";
-  document.body.appendChild(a); a.click(); a.remove();
-}
 
 import qrCode from "../assets/instagram-qrcode.png.asset.json";
 
@@ -95,7 +87,7 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 function Nav() {
-  const links = [["#sobre","Sobre"],["#programacao","Programação"],["#credenciamento","Credenciamento"],["#galeria","Galeria"],["#local","Local"],["#contato","Contato"]];
+  const links = [["#sobre","Sobre"],["#cultos","Cultos"],["#galeria","Recap"],["#local","Local"],["#contato","Contato"]];
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-petrol-deep/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
@@ -130,7 +122,7 @@ function Index() {
           <div className="animate-rise mt-8 w-full max-w-md" style={{ animationDelay: ".35s" }}><Countdown /></div>
           <div className="animate-rise mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center" style={{ animationDelay: ".5s" }}>
             <a href="#fotos" className={btnPrimary}>Ver fotos da conferência</a>
-            <a href="#programacao" className={btnGhost}>Conhecer a programação</a>
+            <a href="#cultos" className={btnGhost}>Ver horários dos cultos</a>
           </div>
         </div>
       </section>
@@ -161,84 +153,38 @@ function Index() {
         </div>
       </section>
 
-      {/* PROGRAMAÇÃO */}
-      <section id="programacao" className="relative px-5 py-20 sm:py-28">
+      {/* CULTOS */}
+      <section id="cultos" className="relative px-5 py-20 sm:py-28">
         <div className="mx-auto max-w-5xl">
-          <Eyebrow>Programação e informações</Eyebrow>
-          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Dois dias de conferência</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {[["12 e 13", "de dezembro"],["09h–21h","programação"],["Sede","da Missão Apostólica"]].map(([a,b]) => (
-              <div key={b} className="rounded-lg border border-border bg-card p-6">
-                <div className="font-display text-4xl text-gold">{a}</div>
-                <div className="mt-1 font-accent text-xs uppercase tracking-[0.25em] text-muted-foreground">{b}</div>
+          <Eyebrow>Nossos cultos</Eyebrow>
+          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Venha cultuar conosco</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {CULTOS.map(([d, n, h], k) => (
+              <div key={n} className="animate-rise rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-gold" style={{ animationDelay: `${k * 0.1}s` }}>
+                <div className="font-accent text-xs uppercase tracking-[0.25em] text-gold">{d}</div>
+                <div className="mt-2 font-display text-3xl uppercase text-beige">{n}</div>
+                <div className="mt-1 text-lg text-muted-foreground">{h}</div>
               </div>
             ))}
           </div>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-            {[["Períodos de ensino","Momentos dedicados à Palavra e à formação ministerial."],["Perguntas e respostas","Participação direta do público com perguntas aos preletores."]].map(([t,d]) => (
-              <li key={t} className="border-l-2 border-gold pl-5">
-                <h3 className="font-display text-2xl uppercase text-beige">{t}</h3>
-                <p className="mt-1 text-muted-foreground">{d}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href={GCAL} target="_blank" rel="noopener noreferrer" className={btnGhost}>Salvar no Google Agenda</a>
-            <button type="button" onClick={downloadIcs} className={btnGhost}>Salvar na agenda do iPhone</button>
+          <div className="mt-6 rounded-2xl border border-gold/50 bg-gold/10 p-6">
+            <p className="font-accent text-xs uppercase tracking-[0.25em] text-gold">Último dia do ano · na sede</p>
+            <p className="mt-2 font-display text-3xl uppercase text-beige">Culto da Virada</p>
+            <p className="mt-1 text-muted-foreground">Encerre o ano conosco na sede da Missão Apostólica.</p>
           </div>
         </div>
       </section>
 
-      {/* CREDENCIAMENTO */}
-      <section id="credenciamento" className="relative bg-petrol-deep px-5 py-20 sm:py-28">
-        <div className="pointer-events-none absolute inset-0" style={{ background: "var(--glow)" }} />
-        <div className="relative mx-auto max-w-5xl">
-          <Eyebrow>Credenciamento e EMAMU</Eyebrow>
-          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Entrada gratuita</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Todos podem participar, mas participar é diferente de estar credenciado. O credenciamento garante:</p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {["Alimentação completa no local","Participação nos sorteios","Retirada do kit oficial","Envio de perguntas e participação ativa nos momentos de perguntas e respostas"].map((i) => (
-              <li key={i} className="flex items-start gap-3 rounded-lg border border-border bg-card/70 p-5">
-                <span className="mt-0.5 shrink-0 text-gold">✦</span><span className="font-semibold">{i}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 rounded-lg border border-gold/50 bg-gold/10 p-6">
-            <p className="font-display text-xl uppercase tracking-wide text-gold">Alunos EMAMU</p>
-            <p className="mt-1">A presença na conferência é obrigatória para a confirmação da matrícula na EMAMU (Escola Ministerial).</p>
-          </div>
-        </div>
-      </section>
-
-      {/* GALERIA */}
-      <section id="galeria" className="py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-5">
-          <Eyebrow>Galeria</Eyebrow>
-          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Artes da conferência</h2>
-          <p className="mt-3 text-muted-foreground">Informações gerais e Santa Ceia.</p>
-        </div>
-        <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-[max(1.25rem,calc((100vw-64rem)/2))]">
-          {arts.map((a, i) => (
-            <a key={a.url} href={a.url} target="_blank" rel="noopener noreferrer" className="w-[72vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-xl border border-border shadow-lg">
-              <img src={a.url} alt={`Arte oficial da CONF 26, ${i + 1} de ${arts.length}`} width={800} height={1132} loading="lazy" className="aspect-[800/1132] h-auto w-full object-cover" />
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="duvidas" className="px-5 py-20 sm:py-28">
-        <div className="mx-auto max-w-3xl">
-          <Eyebrow>Perguntas frequentes</Eyebrow>
-          <h2 className="mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Dúvidas</h2>
-          <div className="mt-8 space-y-3">
-            {FAQ.map(([q, a]) => (
-              <details key={q} className="group rounded-lg border border-border bg-card px-5 py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{q}<span className="shrink-0 text-gold transition group-open:rotate-45">+</span></summary>
-                <p className="mt-3 text-muted-foreground">{a}</p>
-              </details>
-            ))}
-          </div>
+      {/* GALERIA RECAP */}
+      <section id="galeria" className="px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-5xl text-center">
+          <Eyebrow>Recap CONF 26</Eyebrow>
+          <h2 className="mb-10 mt-3 font-display text-5xl uppercase leading-none text-beige sm:text-6xl">Momentos da conferência</h2>
+          <Recap slides={[
+            { kicker: "12 e 13 de dezembro", title: "A chamada final", text: "Missões & Avivamento CONF 26.", ...(arts[0] ? { img: arts[0].url } : {}) },
+            { kicker: "Ensino e perguntas e respostas", title: "Dois dias de Palavra", text: "Das 09h às 21h, na sede da Missão Apostólica.", ...(arts[1] ? { img: arts[1].url } : {}) },
+            { kicker: "Álbum de fotos", title: "Reveja tudo", text: "Todas as fotos da conferência no Google Drive.", ...(arts[0] ? { img: arts[0].url } : {}), cta: { href: PHOTO_ALBUM, label: "Abrir álbum" } },
+          ]} />
         </div>
       </section>
 
