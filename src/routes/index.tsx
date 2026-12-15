@@ -27,17 +27,21 @@ import { Recap } from "../components/Recap";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Missões & Avivamento CONF 26 — A Chamada Final" },
+      { title: "CONF 26 Missões & Avivamento — Fotos | Missão Apostólica Imersão" },
       { name: "description", content: "Confira o álbum de fotos da Missões & Avivamento CONF 26 — A Chamada Final, realizada em 12 e 13 de dezembro de 2026 na Missão Apostólica." },
       { property: "og:title", content: "Missões & Avivamento CONF 26 — A Chamada Final" },
       { property: "og:description", content: "Reveja os momentos da conferência de 12 e 13 de dezembro de 2026. Acesse o álbum de fotos da CONF 26." },
       { property: "og:type", content: "website" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Pregação na Missões & Avivamento CONF 26, Missão Apostólica Imersão" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/__l5e/assets-v1/6f377840-5fce-4361-8aed-cf822a26de1c/og-conf26.jpg" },
-      { name: "twitter:image", content: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/__l5e/assets-v1/6f377840-5fce-4361-8aed-cf822a26de1c/og-conf26.jpg" },
-      { property: "og:url", content: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/" },
+      { property: "og:image", content: "https://albumconf26.lovable.app/__l5e/assets-v1/71fe97af-c511-4d2b-a048-ba350e94485a/foto-conf26-compartilhar.jpg" },
+      { name: "twitter:image", content: "https://albumconf26.lovable.app/__l5e/assets-v1/71fe97af-c511-4d2b-a048-ba350e94485a/foto-conf26-compartilhar.jpg" },
+      { property: "og:url", content: "https://albumconf26.lovable.app/" },
     ],
-    links: [{ rel: "canonical", href: "https://httpsmissoeseavivamentoconf26achmadafinal.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://albumconf26.lovable.app/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Event", name: "Missões & Avivamento CONF 26 — A Chamada Final", startDate: "2026-12-12T09:00:00-03:00", endDate: "2026-12-13T21:00:00-03:00", eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", image: ["https://albumconf26.lovable.app/__l5e/assets-v1/71fe97af-c511-4d2b-a048-ba350e94485a/foto-conf26-compartilhar.jpg"], location: { "@type": "Place", name: "Missão Apostólica Imersão em Apolo III", address: { "@type": "PostalAddress", addressLocality: "São Gonçalo", addressRegion: "RJ", addressCountry: "BR" } }, organizer: { "@type": "Organization", name: "Missão Apostólica Imersão", url: "https://albumconf26.lovable.app/" } }) }],
   }),
   component: Index,
 });
