@@ -22,6 +22,7 @@ const WHATS = "https://wa.me/5521989104858";
 const PLACE = "Missão Apostólica Imersão em Apolo III";
 const PIN = encodeURIComponent("Missão Apostolica Imersão em Apolo III, São Gonçalo - RJ");
 import { countdownState } from "../lib/countdown";
+import { Recap } from "../components/Recap";
 
 export const Route = createFileRoute("/")({
   head: () => ({
