@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://albumconf26.lovable.app/sitemap.xml
+Sitemap: https://missaoapostolicaimersao.lovable.app/sitemap.xml

@@ -82,30 +82,30 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.38 0.07 230);
-  --foreground: oklch(0.97 0.012 85);
-  --petrol-deep: oklch(0.3 0.06 232);
-  --beige: oklch(0.8 0.03 75);
-  --gold: oklch(0.86 0.03 75);
-  --ember: oklch(0.62 0.17 40);
-  --card: oklch(0.42 0.07 230);
-  --card-foreground: oklch(0.97 0.012 85);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.29 0.09 255);
+  --petrol-deep: oklch(0.27 0.09 255);
+  --beige: oklch(0.985 0.012 85);
+  --gold: oklch(0.72 0.11 235);
+  --ember: oklch(0.42 0.13 255);
+  --card: oklch(0.99 0.008 85);
+  --card-foreground: oklch(0.29 0.09 255);
   --popover: oklch(0.33 0.055 215);
   --popover-foreground: oklch(0.97 0.012 85);
-  --primary: oklch(0.86 0.03 75);
-  --primary-foreground: oklch(0.22 0.045 218);
-  --secondary: oklch(0.36 0.055 215);
-  --secondary-foreground: oklch(0.97 0.012 85);
-  --muted: oklch(0.34 0.05 215);
-  --muted-foreground: oklch(0.82 0.03 85);
+  --primary: oklch(0.35 0.11 255);
+  --primary-foreground: oklch(0.25 0.08 255);
+  --secondary: oklch(0.93 0.025 82);
+  --secondary-foreground: oklch(0.29 0.09 255);
+  --muted: oklch(0.93 0.02 85);
+  --muted-foreground: oklch(0.46 0.045 250);
   --accent: oklch(0.65 0.18 255);
   --accent-foreground: oklch(0.22 0.045 218);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.04 80 / 18%);
+  --border: oklch(0.29 0.09 255 / 16%);
   --input: oklch(0.9 0.04 80 / 25%);
-  --ring: oklch(0.8 0.12 78);
-  --glow: radial-gradient(ellipse at 50% 0%, oklch(0.86 0.03 75 / 14%), transparent 60%);
+  --ring: oklch(0.72 0.11 235);
+  --glow: radial-gradient(ellipse at 50% 0%, oklch(0.72 0.11 235 / 22%), transparent 62%);
 }
 
 .dark {
@@ -175,3 +175,23 @@
 @utility recap-pop { animation: recap-pop .6s cubic-bezier(.2,.7,.2,1) both; }
 @utility recap-zoom { animation: recap-zoom 6s ease-out both; }
 @utility recap-glow { animation: recap-pop .6s cubic-bezier(.2,.7,.2,1) both, recap-glow 2.2s ease-in-out 1s infinite; }
+
+::selection { background: var(--gold); color: var(--primary-foreground); }
+
+@keyframes eq-bounce { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes glow-pulse { 0%,100% { box-shadow: 0 0 0 0 oklch(0.72 0.11 235 / 0%), 0 24px 55px -32px black; } 50% { box-shadow: 0 0 34px 2px oklch(0.72 0.11 235 / 26%), 0 24px 55px -32px black; } }
+@keyframes gradient-drift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes float-spark { 0%,100% { transform: translateY(0) rotate(0deg); opacity:.55; } 50% { transform: translateY(-14px) rotate(18deg); opacity:1; } }
+@utility eq-bar { transform-origin: bottom; animation: eq-bounce .9s ease-in-out infinite; }
+@utility marquee-track { animation: marquee-x 24s linear infinite; }
+@utility culto-card { animation: glow-pulse 3.6s ease-in-out infinite; }
+@utility vibrant-gradient { background-size: 220% 220%; animation: gradient-drift 7s ease-in-out infinite; }
+@utility float-spark { animation: float-spark 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .eq-bar,.marquee-track,.culto-card,.vibrant-gradient,.float-spark { animation: none !important; } }
+
+@keyframes recap-blob { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(34px,22px) scale(1.18); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@utility recap-blob { animation: recap-blob 7s ease-in-out infinite; }
+@utility spin-slow { animation: spin-slow 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .recap-blob,.spin-slow { animation: none !important; } }
