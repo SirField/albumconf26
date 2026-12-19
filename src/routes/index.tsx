@@ -133,7 +133,7 @@ function Index() {
             </div>
             <p className="animate-rise mt-3 font-accent text-sm uppercase tracking-[0.22em] text-petrol-deep/70" style={{ animationDelay: ".28s" }}>R. Gov. Roberto Silveira, 327 – Apolo III</p>
             <p className="animate-rise mx-auto mt-6 max-w-xl text-lg leading-relaxed text-petrol-deep/75 lg:mx-0" style={{ animationDelay: ".36s" }}>Vamos atravessar o ano adorando, agradecendo pelo que Deus fez e consagrando 2027 ao Senhor. Prepare o coração, convide sua família e venha celebrar conosco.</p>
-            <div className="animate-rise mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start" style={{ animationDelay: ".45s" }}>
+            <div className="animate-rise mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:mx-0 lg:justify-start" style={{ animationDelay: ".45s" }}>
               <a href="#musicas" className={btnPrimary}>Ouvir as canções</a>
               <a href={`https://www.google.com/maps/dir/?api=1&destination=${PIN}`} target="_blank" rel="noopener noreferrer" className={btnGhost}>Traçar rota</a>
               <a href={SHARE_INVITE} target="_blank" rel="noopener noreferrer" className={btnGhost}>Convidar no WhatsApp</a>
