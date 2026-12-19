@@ -7,10 +7,10 @@ const arts = [1, 8].map((n) => artMap[`../assets/gallery/arte-conf26-${n}.webp.a
 const galleryArts = [1, 2, 3, 4].map((n) => artMap[`../assets/gallery/arte-conf26-${n}.webp.asset.json`]!).filter(Boolean);
 const INVITE = "Venha cultuar conosco na Missão Apostólica Imersão! Terça 19h30 (Culto da Família), quinta 19h30 (Culto de Libertação), domingo 09h (EBD) e 18h30 (Celebração).";
 const CULTOS = [
-  ["Terça-feira", "Culto da Família", "19h30 às 21h"],
-  ["Quinta-feira", "Culto de Libertação", "19h30 às 21h"],
+  ["Terça-feira", "Culto da Família", "19h30 às 21h30"],
+  ["Quinta-feira", "Culto de Libertação", "19h30 às 21h30"],
   ["Domingo de manhã", "EBD — Escola Bíblica Dominical", "09h às 11h"],
-  ["Domingo à noite", "Culto de Celebração", "18h30 às 21h"],
+  ["Domingo à noite", "Culto de Celebração", "18h30 às 20h30"],
 ] as const;
 
 
