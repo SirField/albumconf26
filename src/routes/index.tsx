@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const btnPrimary = "inline-flex items-center justify-center rounded-full bg-[linear-gradient(100deg,var(--ember),var(--gold))] px-7 py-4 font-display text-lg uppercase tracking-wider text-white shadow-[0_18px_45px_-18px_var(--ember)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-ring";
+const btnPrimary = "inline-flex items-center justify-center rounded-full bg-[linear-gradient(100deg,var(--ember),var(--gold))] px-7 py-4 font-display text-lg uppercase tracking-wider text-white shadow-[0_18px_45px_-18px_var(--ember)] ring-4 ring-ember/25 animate-[pulse_2s_ease-in-out_infinite] transition duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-ring";
 const btnGhost = "inline-flex items-center justify-center rounded-full border-2 border-petrol-deep/25 bg-white/55 px-7 py-4 font-display text-lg uppercase tracking-wider text-petrol-deep shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-white";
 
 function Eyebrow({ children }: { children: string }) {
@@ -133,10 +133,11 @@ function Index() {
             </div>
             <p className="animate-rise mt-3 font-accent text-sm uppercase tracking-[0.22em] text-petrol-deep/70" style={{ animationDelay: ".28s" }}>R. Gov. Roberto Silveira, 327 – Apolo III</p>
             <p className="animate-rise mx-auto mt-6 max-w-xl text-lg leading-relaxed text-petrol-deep/75 lg:mx-0" style={{ animationDelay: ".36s" }}>Vamos atravessar o ano adorando, agradecendo pelo que Deus fez e consagrando 2027 ao Senhor. Prepare o coração, convide sua família e venha celebrar conosco.</p>
-            <div className="animate-rise mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:mx-0 lg:justify-start" style={{ animationDelay: ".45s" }}>
-              <a href="#musicas" className={btnPrimary}>Ouvir as canções</a>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${PIN}`} target="_blank" rel="noopener noreferrer" className={btnGhost}>Traçar rota</a>
-              <a href={SHARE_INVITE} target="_blank" rel="noopener noreferrer" className={btnGhost}>Convidar no WhatsApp</a>
+            <p className="animate-rise mt-8 flex items-center justify-center gap-2 font-accent text-xs font-bold uppercase tracking-[0.28em] text-ember lg:justify-start" style={{ animationDelay: ".42s" }}><span className="animate-bounce text-base" aria-hidden="true">↓</span> Toque nos botões <span className="animate-bounce text-base" aria-hidden="true">↓</span></p>
+            <div className="animate-rise mx-auto mt-3 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:mx-0 lg:justify-start" style={{ animationDelay: ".45s" }}>
+              <a href="#musicas" className={btnPrimary}>Ouvir as canções <span aria-hidden="true" className="ml-2 animate-pulse">›</span></a>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${PIN}`} target="_blank" rel="noopener noreferrer" className={btnGhost}>Traçar rota <span aria-hidden="true" className="ml-2 animate-pulse">›</span></a>
+              <a href={SHARE_INVITE} target="_blank" rel="noopener noreferrer" className={btnGhost}>Convidar no WhatsApp <span aria-hidden="true" className="ml-2 animate-pulse">›</span></a>
             </div>
             <ViradaCountdown />
             <div className="animate-rise mt-9 flex items-end justify-center gap-1.5 lg:justify-start" aria-hidden="true" style={{ animationDelay: ".55s" }}>
