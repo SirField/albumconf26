@@ -125,7 +125,7 @@ function Index() {
           <div className="text-center lg:text-left">
             <p className="animate-rise inline-flex rounded-full border border-ember/35 bg-white/65 px-4 py-2 font-accent text-[11px] uppercase tracking-[0.3em] text-ember shadow-sm backdrop-blur">Evento principal · Missão Apostólica Imersão</p>
             <h1 className="animate-rise mt-6 font-display uppercase leading-[0.88] text-petrol-deep" style={{ animationDelay: ".08s" }}>
-              <span className="relative block text-7xl sm:text-8xl lg:text-9xl"><span className="bg-[linear-gradient(100deg,var(--ember),var(--gold))] bg-clip-text text-transparent">Culto</span><span className="absolute -right-16 bottom-1 font-script text-5xl normal-case tracking-normal text-petrol-deep sm:-right-20 sm:bottom-2 sm:text-6xl">da</span></span>
+              <span className="relative block text-7xl sm:text-8xl lg:text-9xl"><span className="bg-[linear-gradient(100deg,var(--ember),var(--gold))] bg-clip-text text-transparent">Culto</span><span className="ml-3 inline-block align-baseline font-script text-5xl normal-case tracking-normal text-petrol-deep sm:text-6xl">da</span></span>
               <span className="block bg-[linear-gradient(100deg,var(--ember),var(--gold))] bg-clip-text text-7xl text-transparent sm:text-8xl lg:text-9xl">Virada</span>
             </h1>
             <div className="animate-rise mt-8 flex flex-col items-center gap-3 font-display text-2xl uppercase tracking-wide text-petrol-deep sm:flex-row sm:justify-center lg:justify-start" style={{ animationDelay: ".2s" }}>
